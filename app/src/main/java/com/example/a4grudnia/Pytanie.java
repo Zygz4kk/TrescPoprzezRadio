@@ -17,7 +17,12 @@ public class Pytanie {
     public String[] getOdpowiedzi() {
         return odpowiedzi;
     }
-
+    public int getIndexPoprawnejOdpowiedzi(){
+        return indexPoprawnejOdpowiedzi;
+    }
+    public void setIndexPoprawnejOdpowiedzi(int indexPoprawnejOdpowiedzi) {
+        this.indexPoprawnejOdpowiedzi = indexPoprawnejOdpowiedzi;
+    }
     public int getIndexUdzielonejOdpowiedzi() {
         return indexUdzielonejOdpowiedzi;
     }

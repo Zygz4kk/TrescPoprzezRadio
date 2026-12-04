@@ -23,6 +23,7 @@ public class MainActivity extends AppCompatActivity {
     RadioButton radioButtonA, radioButtonB, radioButtonC, radioButtonD;
     ArrayList<Pytanie> pytania;
     int aktualnePytanie = 0;
+    RadioButton[] radioButton;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -41,7 +42,7 @@ public class MainActivity extends AppCompatActivity {
         dalej = findViewById(R.id.button);
         textView = findViewById(R.id.textView);
         radioGroup = findViewById(R.id.grupa);
-        RadioButton radioButton[] = new RadioButton[]{
+        radioButton = new RadioButton[]{
                 radioButtonA,radioButtonB,radioButtonC,radioButtonD
 
         };
@@ -61,12 +62,7 @@ public class MainActivity extends AppCompatActivity {
                 new View.OnClickListener() {
                     @Override
                     public void onClick(View view) {
-                        for (int i = 0; i < radioButton.length; i++) {
-                            if (radioButton[i].isChecked()){
-                                pytania.get(aktualnePytanie).setIndexUdzielonejOdpowiedzi(i);
-                                Toast.makeText(MainActivity.this, "Udzielono odpowiedzi" + pytania.get(aktualnePytanie).getOdpowiedzi()[i], Toast.LENGTH_SHORT).show();
-                            }
-                        }
+                        sprawdzOdpowiedz2();
                         if(aktualnePytanie == pytania.size()-1)
                         {
                             return;
@@ -77,6 +73,35 @@ public class MainActivity extends AppCompatActivity {
                     }
                 }
         );
+        }
+        private void sprawdzOdpowiedz2(){
+            Toast.makeText(this, "" +radioGroup.getCheckedRadioButtonId()+""+radioButtonA.getId()+"\n"+R.id.radioButton2, Toast.LENGTH_SHORT).show();
+        }
+        private void sprawdzOdpowiedz1(){
+            int wybranaOdpowiedzId = radioGroup.getCheckedRadioButtonId();
+            if (wybranaOdpowiedzId == R.id.radioButton2){
+                pytania.get(aktualnePytanie).setIndexUdzielonejOdpowiedzi(0);
+            }
+            else if (wybranaOdpowiedzId == R.id.radioButton){
+                pytania.get(aktualnePytanie).setIndexUdzielonejOdpowiedzi(1);
+            }
+            else if (wybranaOdpowiedzId == R.id.radioButton3){
+                pytania.get(aktualnePytanie).setIndexUdzielonejOdpowiedzi(2);
+            }
+            else if (wybranaOdpowiedzId == R.id.radioButton4){
+                pytania.get(aktualnePytanie).setIndexUdzielonejOdpowiedzi(3);
+            }
+        }
+
+        private int policzPunkty(){
+        int punkty = 0;
+            for (Pytanie pytanie:pytania
+                 ) {
+                if (pytanie.getIndexPoprawnejOdpowiedzi() == pytanie.getIndexUdzielonejOdpowiedzi()){
+                    punkty ++;
+                }
+            }
+        return punkty;
         }
         private void wypelnijWidokPytania(int ktorePytanie){
         Pytanie pytanie = pytania.get(ktorePytanie);
