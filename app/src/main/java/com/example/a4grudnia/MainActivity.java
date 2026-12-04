@@ -1,7 +1,10 @@
 package com.example.a4grudnia;
 
 import android.os.Bundle;
+import android.view.View;
 import android.widget.Button;
+import android.widget.RadioButton;
+import android.widget.RadioGroup;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
@@ -13,11 +16,12 @@ import androidx.core.view.WindowInsetsCompat;
 import java.util.ArrayList;
 
 public class MainActivity extends AppCompatActivity {
-    protected static ArrayList<Integer> lista;
     private Button dalej;
-
-    int ktore = 0;
+    RadioGroup radioGroup;
     private TextView textView;
+    RadioButton radioButtonA, radioButtonB, radioButtonC, radioButtonD;
+    ArrayList<Pytanie> pytania;
+    int aktualnePytanie = 0;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -29,9 +33,49 @@ public class MainActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+        radioButtonA = findViewById(R.id.radioButton2);
+        radioButtonB = findViewById(R.id.radioButton);
+        radioButtonC = findViewById(R.id.radioButton3);
+        radioButtonD = findViewById(R.id.radioButton4);
+        dalej = findViewById(R.id.button);
+        textView = findViewById(R.id.textView);
+        radioGroup = findViewById(R.id.grupa);
+        RadioButton radioButton[] = new RadioButton[]{
+                radioButtonA,radioButtonB,radioButtonC,radioButtonD
+
+        };
+        pytania = new ArrayList<>();
+        pytania.add(
+                new Pytanie("Na jakim systemie operacyjnym jest zbudowany Android",
+                        "Windows","Linux","Mac","od zera", 1)
+                );
+        pytania.add(
+                new Pytanie("Które wersje systemu android były reklamowane najczęściej", "Warzywem", "Owocem", "Ciasteczkiem", "Pluszakiem", 2)
+                );
+        pytania.add(
+                new Pytanie("System android nie może być pisany w języku ", "Cotlin", "Java", "Flutter", "Swift", 3)
+        );
+        wypelnijWidokPytania(0);
+        dalej.setOnClickListener(
+                new View.OnClickListener() {
+                    @Override
+                    public void onClick(View view) {
+                        if(aktualnePytanie == pytania.size()-1)
+                        {
+                            return;
+                        }
+                        aktualnePytanie++;
+                        wypelnijWidokPytania(aktualnePytanie);
+                    }
+                }
+        );
         }
-    private void lista() {
-
-    }
-
+        private void wypelnijWidokPytania(int ktorePytanie){
+        Pytanie pytanie = pytania.get(ktorePytanie);
+        textView.setText(pytanie.getTrescPytania());
+        radioButtonA.setText(pytanie.getOdpowiedzi()[0]);
+        radioButtonB.setText(pytanie.getOdpowiedzi()[1]);
+        radioButtonC.setText(pytanie.getOdpowiedzi()[2]);
+        radioButtonD.setText(pytanie.getOdpowiedzi()[3]);
+        }
 }
