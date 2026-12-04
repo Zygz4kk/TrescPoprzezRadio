@@ -6,6 +6,7 @@ import android.widget.Button;
 import android.widget.RadioButton;
 import android.widget.RadioGroup;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -60,12 +61,19 @@ public class MainActivity extends AppCompatActivity {
                 new View.OnClickListener() {
                     @Override
                     public void onClick(View view) {
+                        for (int i = 0; i < radioButton.length; i++) {
+                            if (radioButton[i].isChecked()){
+                                pytania.get(aktualnePytanie).setIndexUdzielonejOdpowiedzi(i);
+                                Toast.makeText(MainActivity.this, "Udzielono odpowiedzi" + pytania.get(aktualnePytanie).getOdpowiedzi()[i], Toast.LENGTH_SHORT).show();
+                            }
+                        }
                         if(aktualnePytanie == pytania.size()-1)
                         {
                             return;
                         }
                         aktualnePytanie++;
                         wypelnijWidokPytania(aktualnePytanie);
+                        radioGroup.clearCheck();
                     }
                 }
         );
